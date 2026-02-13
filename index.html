@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Question for Aswini</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe5ec;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        #container {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            text-align: center;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        img { width: 160px; margin-bottom: 20px; border-radius: 20px; }
+        h1 { color: #ff4d6d; font-size: 1.6rem; margin-bottom: 30px; line-height: 1.4; }
+        .btn-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 60px;
+        }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        #noBtn { 
+            background-color: #8a8a8a; 
+            color: white; 
+            position: relative;
+            z-index: 999;
+        }
+        .success-msg { display: none; }
+        .success-msg h1 { color: #c9184a; font-size: 1.8rem; }
+        .heart {
+            position: fixed;
+            font-size: 25px;
+            animation: moveUp 4s linear forwards;
+            z-index: 1000;
+        }
+        @keyframes moveUp {
+            to { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="quiz">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4ZzBqZzR3eGZ4ZzBqZzR3eGZ4ZzBqZzR3eGZ4ZzBqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCBmZWF0dXJlZC1naWYmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="cute">
+        <h1>Aswini, will you be my Valentine? 🌹</h1>
+        <div class="btn-wrap">
+            <button id="yesBtn" onclick="celebrate()">YES</button>
+            <button id="noBtn" ontouchstart="moveNo()" onclick="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div id="success" class="success-msg">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW81ZzR3eGZ4ZzBqZzR3eGZ4ZzBqZzR3eGZ4ZzBqZzR3ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l41lH4ADRtAYnGsLe/giphy.gif" alt="celebrate">
+        <h1>Congratulations, Aswini! 🎉</h1>
+        <p style="color: #ff4d6d; font-size: 1.1rem; margin-top: 10px;">
+            Your "No" button privileges have been permanently revoked. 
+            <br><br>
+            Prepare for <b>extreme</b> levels of romance! ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    
+    function moveNo() {
+        // This calculates a position anywhere on the screen
+        const padding = 50;
+        const newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+        const newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+    }
+
+    function celebrate() {
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        document.body.style.backgroundColor = '#ff4d6d';
+        document.getElementById('container').style.transform = 'scale(1.1)';
+        
+        setInterval(createHeart, 300);
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💝', '🌸'][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = '100vh';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+</script>
+
+</body>
+</html>
